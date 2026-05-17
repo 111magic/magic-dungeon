@@ -4,51 +4,1136 @@
     box-sizing: border-box;
 }
 
+/* ========== 魔法少女主题背景 ========== */
 body {
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background-color: #333;
-    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg, #0a0a1a 0%, #1a1a3e 30%, #2d1b4e 60%, #1a1a3e 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    position: relative;
 }
 
+/* ========== 多层星空背景 ========== */
+
+/* 第一层：小星星 - 最密集 */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(1px 1px at 10px 20px, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1px 1px at 30px 80px, rgba(255, 217, 255, 0.6), transparent),
+        radial-gradient(1.5px 1.5px at 50px 50px, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1px 1px at 70px 120px, rgba(255, 217, 255, 0.5), transparent),
+        radial-gradient(1px 1px at 90px 30px, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1.5px 1.5px at 110px 90px, rgba(255, 217, 255, 0.6), transparent),
+        radial-gradient(1px 1px at 130px 140px, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1px 1px at 150px 60px, rgba(255, 217, 255, 0.5), transparent),
+        radial-gradient(1.5px 1.5px at 170px 100px, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1px 1px at 190px 20px, rgba(255, 217, 255, 0.6), transparent);
+    background-size: 200px 200px;
+    animation: twinkle1 3s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* 第二层：中星星 - 中等密度 */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(2px 2px at 25px 35px, rgba(255, 255, 255, 0.9), transparent),
+        radial-gradient(2.5px 2.5px at 65px 95px, rgba(255, 105, 180, 0.7), transparent),
+        radial-gradient(2px 2px at 105px 55px, rgba(255, 217, 255, 0.8), transparent),
+        radial-gradient(2.5px 2.5px at 145px 125px, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(2px 2px at 185px 15px, rgba(255, 105, 180, 0.8), transparent);
+    background-size: 200px 150px;
+    animation: twinkle2 4s ease-in-out infinite 0.5s;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* 第三层：大星星 - 稀疏但明亮 */
+.star-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        radial-gradient(3px 3px at 40px 60px, rgba(255, 255, 255, 1), transparent),
+        radial-gradient(4px 4px at 100px 120px, rgba(255, 217, 255, 0.9), transparent),
+        radial-gradient(3px 3px at 160px 40px, rgba(255, 105, 180, 1), transparent),
+        radial-gradient(3.5px 3.5px at 200px 160px, rgba(255, 255, 255, 0.8), transparent);
+    background-size: 250px 200px;
+    animation: twinkle3 5s ease-in-out infinite 1s, rotateSlow 300s linear infinite;
+    transform-origin: center center;
+}
+
+/* 闪烁动画 */
+@keyframes twinkle1 {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+@keyframes twinkle2 {
+    0%, 100% { opacity: 0.5; }
+    25% { opacity: 0.8; }
+    50% { opacity: 0.4; }
+    75% { opacity: 0.9; }
+}
+
+@keyframes twinkle3 {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+/* ========== 流星效果 ========== */
+.shooting-star {
+    position: fixed;
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 1) 50%, rgba(255, 217, 255, 1) 100%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    animation: shooting 6s linear infinite;
+}
+
+.shooting-star:nth-child(1) {
+    top: 10%;
+    left: 80%;
+    animation-delay: 0s;
+}
+
+.shooting-star:nth-child(2) {
+    top: 30%;
+    left: 60%;
+    animation-delay: 2s;
+    animation-duration: 8s;
+}
+
+.shooting-star:nth-child(3) {
+    top: 50%;
+    left: 90%;
+    animation-delay: 4s;
+    animation-duration: 7s;
+}
+
+@keyframes shooting {
+    0% {
+        opacity: 0;
+        transform: translateX(0) translateY(0) rotate(-45deg);
+    }
+    5% {
+        opacity: 1;
+    }
+    10% {
+        opacity: 0;
+        transform: translateX(-300px) translateY(300px) rotate(-45deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-300px) translateY(300px) rotate(-45deg);
+    }
+}
+
+/* ========== 星云效果 ========== */
+.nebula {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(60px);
+    opacity: 0.15;
+    transform-origin: center center;
+}
+
+.nebula-1 {
+    top: -10%;
+    left: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255, 105, 180, 0.5) 0%, transparent 70%);
+    animation: nebulaRotate1 240s linear infinite;
+}
+
+.nebula-2 {
+    bottom: -5%;
+    right: -5%;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(147, 112, 219, 0.5) 0%, transparent 70%);
+    animation: nebulaRotate2 280s linear infinite reverse;
+}
+
+.nebula-3 {
+    top: 40%;
+    left: 60%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 217, 255, 0.4) 0%, transparent 70%);
+    animation: nebulaRotate3 320s linear infinite;
+}
+
+@keyframes nebulaRotate1 {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes nebulaRotate2 {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes nebulaRotate3 {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 整体星空缓慢旋转 */
+@keyframes rotateSlow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes nebulaFloat3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(20px, -30px) scale(1.3); }
+}
+
+/* ========== 游戏容器 ========== */
 .game-container {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 20px;
-}
-
-#game-area {
-    width: 800px;
-    height: 600px;
-    background-color: #e0e0e0;
     position: relative;
-    border: 2px solid #666;
+    z-index: 1;
 }
 
-#player {
-    width: 50px;
-    height: 50px;
-    background-color: #2196F3;
+/* ========== 魔法主题游戏区域 ========== */
+#game-area {
+    width: 250px;
+    height: 250px;
+    background: linear-gradient(180deg, #2d1b4e 0%, #1a1a2e 100%);
+    position: relative;
+    border: none;
+    border-radius: 0;
+    overflow: visible; /* 允许浮动文字超出边界显示 */
+    box-shadow: none;
+}
+
+/* 地牢地板网格 */
+#game-area::before {
+    content: '';
     position: absolute;
     top: 0;
     left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(rgba(255, 105, 180, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 105, 180, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
 }
 
-#trigger {
+/* ========== 积分显示 - 简洁风格 ========== */
+#score-display {
+    font-size: 14px;
+    color: #ffd9ff;
+    background: rgba(147, 112, 219, 0.6);
+    padding: 5px 12px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 105, 180, 0.5);
+    z-index: 10;
+    margin-bottom: 10px;
+}
+
+/* ========== 角色独白区域 ========== */
+#monologue-box {
+    height: 55px;
+    max-width: 320px;
+    padding: 10px 18px;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, rgba(45, 27, 78, 0.8) 0%, rgba(26, 26, 46, 0.8) 100%);
+    border-radius: 15px;
+    border: 2px solid rgba(255, 105, 180, 0.5);
+    text-align: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.3), inset 0 0 20px rgba(147, 112, 219, 0.2);
+}
+
+/* 左边星星装饰 */
+#monologue-box::before {
+    content: '✦';
+    position: absolute;
+    left: 10px;
+    font-size: 14px;
+    color: #ffd700;
+    animation: starSparkle 1.5s ease-in-out infinite;
+    text-shadow: 0 0 10px #ffd700, 0 0 20px #ffeb3b, 0 0 30px rgba(255, 215, 0, 0.5);
+}
+
+/* 右边星星装饰 */
+#monologue-box::after {
+    content: '✦';
+    position: absolute;
+    right: 10px;
+    font-size: 14px;
+    color: #ffd700;
+    animation: starSparkle 1.5s ease-in-out infinite 0.75s;
+    text-shadow: 0 0 10px #ffd700, 0 0 20px #ffeb3b, 0 0 30px rgba(255, 215, 0, 0.5);
+}
+
+@keyframes starSparkle {
+    0%, 100% {
+        opacity: 0.5;
+        transform: scale(1) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.3) rotate(180deg);
+        text-shadow: 0 0 15px #ffd700, 0 0 30px #ffeb3b, 0 0 45px rgba(255, 235, 59, 0.8);
+    }
+}
+
+/* 默认表情模式 */
+#monologue-text.expression-mode {
+    animation: sparkleEyes 2s ease-in-out infinite;
+    color: #ffd9ff;
+    text-shadow:
+        0 0 10px rgba(255, 217, 255, 1),
+        0 0 20px rgba(255, 105, 180, 0.9),
+        0 0 30px rgba(255, 217, 255, 0.7),
+        0 0 40px rgba(255, 105, 180, 0.5),
+        0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* 文字台词模式 */
+#monologue-text.text-mode {
+    font-size: 14px;
+    color: #ffd9ff;
+    text-shadow: 0 0 5px rgba(255, 105, 180, 0.5);
+}
+
+/* Bling Bling 闪闪发光效果 */
+@keyframes sparkleEyes {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        text-shadow:
+            0 0 10px rgba(255, 217, 255, 1),
+            0 0 20px rgba(255, 105, 180, 0.9),
+            0 0 30px rgba(255, 217, 255, 0.7),
+            0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    25% {
+        opacity: 1;
+        transform: scale(1.05);
+        text-shadow:
+            0 0 15px rgba(255, 217, 255, 1),
+            0 0 30px rgba(255, 105, 180, 0.9),
+            0 0 45px rgba(255, 217, 255, 0.8),
+            0 0 60px rgba(255, 105, 180, 0.6),
+            0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+        text-shadow:
+            0 0 12px rgba(255, 217, 255, 1),
+            0 0 25px rgba(255, 105, 180, 0.9),
+            0 0 40px rgba(255, 217, 255, 0.7),
+            0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    75% {
+        opacity: 1;
+        transform: scale(1.03);
+        text-shadow:
+            0 0 18px rgba(255, 217, 255, 1),
+            0 0 35px rgba(255, 105, 180, 0.9),
+            0 0 50px rgba(255, 217, 255, 0.8),
+            0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+}
+
+/* 独白出现动画 */
+.monologue-appear {
+    animation: monologueFadeIn 0.5s ease-out;
+}
+
+@keyframes monologueFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 表情跳动动画 */
+@keyframes expressionBounce {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    25% {
+        transform: translateY(-3px) scale(1.05);
+    }
+    50% {
+        transform: translateY(0) scale(1);
+    }
+    75% {
+        transform: translateY(-2px) scale(1.03);
+    }
+}
+
+/* 不同的表情样式 */
+.expression-happy {
+    filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.5));
+}
+
+.expression-calm {
+    animation: expressionFloat 2.5s ease-in-out infinite;
+}
+
+.expression-excited {
+    animation: expressionWiggle 1s ease-in-out infinite;
+}
+
+@keyframes expressionFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(-5px) rotate(2deg);
+    }
+}
+
+@keyframes expressionWiggle {
+    0%, 100% {
+        transform: rotate(-3deg);
+    }
+    50% {
+        transform: rotate(3deg);
+    }
+}
+
+/* 独白装饰 - 左边星星 */
+#monologue-box::before {
+    content: '✦';
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ff69b4;
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+/* 独白装饰 - 右边星星 */
+#monologue-box::after {
+    content: '✦';
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ff69b4;
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+/* ========== 魔法少女角色（自定义SVG）========== */
+#player {
     width: 50px;
     height: 50px;
-    background-color: #f44336;
-    border-radius: 50%;
     position: absolute;
-    top: 300px;
-    left: 400px;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    transition: all 0.1s ease;
+    /* 自定义魔法少女SVG - 猫咪形象 */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800' viewBox='0 0 800 800'%3E%3Cg transform='translate(0,800) scale(0.1,-0.1)' fill='%23ff69b4'%3E%3Cpath d='M1954 6418c-11-13-35-47-53-75-38-61-127-145-182-173-23-12-59-20-91-21-105-1-151-36-134-102 9-37 39-50 129-57 124-10 161-51 252-284 31-80 63-150 70-156 8-6 28-10 46-8 52 5 69 38 78 155 9 121 26 154 104 201 50 30 74 39 149 56 39 9 68 44 68 81 0 41-21 59-91 79-70 20-171 93-193 140-9 19-16 56-16 84 0 67-27 102-79 102-26 0-43-7-57-22z m36-264c0-8 23-38 52-66 40-39 48-52 37-59-8-5-18-9-22-9-4 0-28-21-53-47-43-44-47-46-57-28-6 11-31 42-56 68l-45 48 34 27c19 15 48 39 65 54 35 32 45 34 45 12z'/%3E%3Cpath d='M5227 6422c-10-10-24-43-33-73-30-101-118-155-283-174-73-8-101-29-101-75 0-17 9-39 20-50 23-23 18-22 90-24 75-3 125-32 203-116 48-52 80-101 123-186 62-124 78-137 133-114 37 15 42 26 51 128 10 104 37 151 137 247 55 53 73 77 73 97 0 46-10 56-73 78-143 48-201 100-213 191-4 26-15 57-26 68-24 27-79 28-101 3z m68-302c15-16 44-34 64-41 20-6 42-13 50-15 10-3 5-14-18-38-18-19-43-51-55-71l-22-37-42 56c-23 30-58 68-77 83-19 15-35 31-35 35 0 9 81 58 96 58 5 0 23-13 39-30z'/%3E%3Cpath d='M3590 6115c-134-22-255-61-385-125-305-151-520-373-611-631-21-60-27-98-31-204-6-156 9-238 63-358 29-63 38-99 42-152 7-115-19-284-79-534-33-135-32-156 13-185 23-15 75-21 468-59 70-7 124-16 123-22-1-5-22-15-47-21-77-20-173-71-225-119-67-63-95-128-95-226-1-68 3-83 37-153 44-88 83-124 235-213 51-30 96-61 98-68 3-7-11-64-31-125-130-403-152-715-57-823 32-36 82-40 250-16 86 12 200 23 252 23l95 1 3-185c2-163-9-374-21-386-2-3-30 2-63 11-71 18-196 19-246 1-83-30-151-115-172-217-7-36-19-75-25-87-28-53-5-99 72-140 47-24 62-27 157-27 133 0 382 41 416 68 23 18 24 23 24 144 0 76 6 157 16 205 13 63 15 130 12 347l-3 269 65 6c36 3 97 6 136 6l72 0 6-77c5-71 7-450 3-678-1-49 1-101 6-115 4-15 32-40 70-65l62-40 160 3c225 5 261 22 309 154 14 38 26 87 26 109 0 70-51 143-130 185-29 16-57 19-172 18l-137 0-6 80c-3 45-7 160-8 256l-2 175 299 7c169 4 313 12 332 18 18 6 47 27 64 46 28 32 30 40 30 109 0 201-110 550-276 874-29 58-74 144-99 190-25 47-45 94-45 106 0 34 26 61 103 109 94 59 181 98 350 157 306 108 381 183 395 398l5 83 39-6c75-12 154 43 199 139 16 33 29 76 29 95 0 40-29 108-53 129-35 28-28 39 194 316 186 233 244 311 332 445 88 136 127 207 127 235 0 56-77 125-238 214-137 76-183 92-224 80-19-5-44-19-55-31-22-24-139-283-225-496-71-178-149-402-203-588-39-132-52-165-80-194-18-19-36-45-39-57-4-12-27-49-51-81-38-52-52-63-117-90-151-63-327-104-345-80-14 18-58 145-88 255l-25 93 29 57c43 87 78 192 97 290 22 121 15 336-15 448-27 100-97 244-160 327-228 300-636 455-1031 393z m-46-391c20-19 20-27 1-64-12-23-23-30-45-30-53 0-79 53-43 92 20 22 66 24 87 2z m2513-101c56-31 103-63 103-70 0-15-40-75-82-125l-23-28-88 30c-48 16-92 32-97 35-12 7 63 215 78 215 3 0 52-25 109-57z m-2211-32c184-175 418-293 667-337 56-10 97-23 105-33 19-22 9-213-16-306-55-205-178-381-342-490-150-100-283-139-475-138-192 0-323 39-452 137-78 59-115 118-148 235-29 105-47 144-80 181-46 50-75 103-75 136 0 31 5 36 60 64 284 143 502 338 621 556 23 41 43 74 46 74 3 0 43-36 89-79z m522-29c17-22 15-57-4-76-23-24-70-20-88 6-22 31-20 45 9 74 27 27 59 26 83-4z m1557-266c19-8 35-21 35-29 0-14-151-215-174-231-17-12-76 31-76 55 0 20 45 149 66 192 13 24 20 27 65 27 27 0 65-7 84-14z m-254-366c19-11 18-13-12-55-31-43-53-59-44-32 2 6 9 31 15 55 12 46 13 47 41 32z m-80-426c50-54 11-144-62-144-41 0-79 39-79 82 0 85 85 122 141 62z m-293-339c16-59 15-90-3-124-27-53-68-76-246-134-96-32-219-80-274-107-55-26-103-45-107-41-4 3-1 49 7 101 8 52 15 116 15 141 0 26 6 51 13 56 6 6 58 15 113 22 122 14 259 50 368 95 45 18 86 34 91 35 6 0 16-19 23-44z m-1740-35c44-11 44-11 37-48-4-20-15-56-25-78-15-36-25-44-66-57-27-9-62-17-79-19-35-3-35-4-15 132 17 119 12 111 62 95 24-8 63-19 86-25z m-759-77c1-15-35-17-44-3-3 5-3 33 1 62l7 53 18-50c10-27 18-56 18-62z m1369 55c12-29 40-116 62-193 48-161 97-269 246-542 191-350 297-592 360-821 19-69 35-151 37-182l2-55-310-7c-170-4-403-11-516-15-114-5-233-5-265 0-59 8-227-7-438-38-54-8-102-12-107-9-22 13-4 199 37 374 40 169 89 316 211 630 160 411 199 523 243 695l38 150 70 6c77 7 219 34 254 49 45 17 55 12 76-42z m-1110-14c12-25 20-49 17-54-5-7-114-3-143 6-10 3-9 11 4 36 26 51 34 58 68 58 28 0 35-6 54-46z m406-386c-3-13-28-79-55-148-27-69-66-170-87-225-30-80-43-101-60-103-28-4-156 72-208 124-68 67-70 130-8 203 20 23 57 53 82 68 62 37 257 102 305 103 35 0 38-2 31-22z m1121 2c9-15-44-45-57-32-17 17-1 42 26 42 14 0 27-4 31-10z'/%3E%3Cpath d='M4095 5108c-31-18-35-28-35-108 0-86 23-148 64-175 21-14 29-15 53-3 37 18 53 52 53 117 0 74-18 128-53 157-31 26-51 29-82 12z'/%3E%3Cpath d='M3419 5019c-40-15-54-52-54-144 1-91 17-130 59-141 56-14 89 34 101 147 8 77-9 123-51 139-14 6-26 10-27 9-1 0-14-5-28-10z'/%3E%3Cpath d='M3918 4628c-37-40-43-43-91-42-29 0-74 9-100 20l-49 19-24-28c-31-36-30-49 5-89 124-141 381-80 381 91 0 30-6 44-22 55-36 25-58 19-100-26z'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.8));
 }
 
+/* ========== 魔法少女闪亮特效 ========== */
+
+/* 主光晕 - 缩小到50px以内 */
+#player::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 45px;
+    height: 45px;
+    background: radial-gradient(circle,
+        rgba(255, 105, 180, 0.5) 0%,
+        rgba(147, 112, 219, 0.2) 50%,
+        transparent 70%);
+    border-radius: 50%;
+    animation: sparkleGlow 1.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* 闪烁星星层 */
+#player::before {
+    content: '✦';
+    position: absolute;
+    top: -6px;
+    right: -3px;
+    font-size: 8px;
+    color: #ffd700;
+    animation: starFloat 2s ease-in-out infinite;
+    text-shadow: 0 0 3px #ffd700, 0 0 6px #ff69b4;
+    pointer-events: none;
+}
+
+/* 第二层光晕 - 缩小到50px以内 */
+#player .glow-layer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    background: conic-gradient(
+        from 0deg,
+        rgba(255, 215, 0, 0.2),
+        rgba(255, 105, 180, 0.2),
+        rgba(147, 112, 219, 0.2),
+        rgba(255, 215, 0, 0.2)
+    );
+    border-radius: 50%;
+    animation: rotateGlow 3s linear infinite;
+    pointer-events: none;
+}
+
+/* 闪烁粒子效果 */
+#player .sparkle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 4px #fff, 0 0 8px #ff69b4;
+    animation: sparkle 1.5s ease-in-out infinite;
+}
+
+#player .sparkle:nth-child(1) {
+    top: 2px;
+    left: 8px;
+    animation-delay: 0s;
+}
+
+#player .sparkle:nth-child(2) {
+    top: 8px;
+    right: 2px;
+    animation-delay: 0.3s;
+}
+
+#player .sparkle:nth-child(3) {
+    bottom: 2px;
+    left: 12px;
+    animation-delay: 0.6s;
+}
+
+#player .sparkle:nth-child(4) {
+    top: 12px;
+    left: 2px;
+    animation-delay: 0.9s;
+}
+
+/* ========== 动画定义 ========== */
+
+/* 主光晕脉动 */
+@keyframes sparkleGlow {
+    0%, 100% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+    50% {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* 星星漂浮 */
+@keyframes starFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    25% {
+        transform: translateY(-2px) rotate(90deg);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translateY(-3px) rotate(180deg);
+        opacity: 1;
+    }
+    75% {
+        transform: translateY(-2px) rotate(270deg);
+        opacity: 0.8;
+    }
+}
+
+/* 旋转光环 */
+@keyframes rotateGlow {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+        opacity: 0.3;
+    }
+    50% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+        opacity: 0.3;
+    }
+}
+
+/* 闪烁粒子 */
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 移动时的拖尾效果 */
+#player.moving {
+    animation: moveTrail 0.3s ease-out;
+}
+
+@keyframes moveTrail {
+    0% {
+        filter: drop-shadow(0 0 15px rgba(255, 105, 180, 1));
+    }
+    100% {
+        filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.8));
+    }
+}
+
+/* ========== 触发对象（像素图标风格）========== */
+.trigger {
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    z-index: 3;
+    transition: all 0.3s ease;
+    border-radius: 0;
+    image-rendering: pixelated;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.trigger:hover {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+    cursor: pointer;
+}
+
+/* 金币 - 金色硬币 */
+.trigger-color-1 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='6' ry='6' fill='%23ffd700' stroke='%23daa520' stroke-width='1'/%3E%3Ctext x='8' y='10' text-anchor='middle' font-size='8' fill='%23daa520' font-family='monospace'%3E$%3C/text%3E%3C/svg%3E");
+}
+
+/* 宝石 - 蓝色钻石 */
+.trigger-color-2 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2l2 3h4l-2 3-4 6-4-6-2-3h4z' fill='%2300ced1' stroke='%23008b8b' stroke-width='0.5'/%3E%3Cpath d='M8 2v6m-2 3l2 3 2-3' stroke='%23fff' stroke-width='0.3' fill='none'/%3E%3C/svg%3E");
+}
+
+/* 善友善旅人 - 绿色精灵 */
+.trigger-color-3 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='5' r='3' fill='%2332cd32'/%3E%3Cpath d='M5 8c0 3 3 5 3 5s3-2 3-5z' fill='%23228b22'/%3E%3Ccircle cx='7' cy='4' r='1' fill='%23fff'/%3E%3Ccircle cx='9' cy='4' r='1' fill='%23fff'/%3E%3C/svg%3E");
+}
+
+/* 秘密通道 - 棕色门 */
+.trigger-color-4 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='4' y='2' width='8' height='12' fill='%238b4513' stroke='%23654321' stroke-width='1'/%3E%3Ccircle cx='10' cy='8' r='1' fill='%23ffd700'/%3E%3Crect x='6' y='6' width='4' height='6' fill='%23654321'/%3E%3C/svg%3E");
+}
+
+/* 古老地图 - 羊皮纸 */
+.trigger-color-5 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' rx='1' fill='%23f4a460' stroke='%238b4513' stroke-width='1'/%3E%3Cpath d='M5 6h6M5 8h4M5 10h5' stroke='%23654321' stroke-width='0.5'/%3E%3C/svg%3E");
+}
+
+/* 宝箱 - 金色箱子 */
+.trigger-color-6 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='6' width='10' height='8' fill='%23ffd700' stroke='%23daa520' stroke-width='1'/%3E%3Cpath d='M3 6h10v-2h-10z' fill='%23ffb347' stroke='%23daa520' stroke-width='1'/%3E%3Ccircle cx='8' cy='5' r='1' fill='%23daa520'/%3E%3C/svg%3E");
+}
+
+/* 谜题 - 紫色问号 */
+.trigger-color-7 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%239370db'/%3E%3Ctext x='8' y='12' text-anchor='middle' font-size='10' fill='%23fff' font-family='serif' font-weight='bold'%3E?%3C/text%3E%3C/svg%3E");
+}
+
+/* 魔法药水 - 粉色瓶子 */
+.trigger-color-8 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 3h2v3h3l-4 9-4-9h3z' fill='%23ff69b4' stroke='%23ff1493' stroke-width='0.5'/%3E%3Crect x='7' y='1' width='2' height='2' fill='%23c71585'/%3E%3C/svg%3E");
+}
+
+/* 隐藏房间 - 粉色星星 */
+.trigger-color-9 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2l1 3h3l-2 2 1 3-3-2-3 2 1-3-2-2h3z' fill='%23ff69b4' stroke='%23ff1493' stroke-width='0.5'/%3E%3C/svg%3E");
+}
+
+/* 小怪物 - 可爱史莱姆 */
+.trigger-color-10 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='10' rx='5' ry='4' fill='%23ff69b4'/%3E%3Ccircle cx='6' cy='9' r='1' fill='%23fff'/%3E%3Ccircle cx='10' cy='9' r='1' fill='%23fff'/%3E%3Ccircle cx='6' cy='9' r='0.5' fill='%23000'/%3E%3Ccircle cx='10' cy='9' r='0.5' fill='%23000'/%3E%3C/svg%3E");
+}
+
+/* 陷阱 - 红色尖刺 */
+.trigger-color-11 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 14l3-10 3 10-3-10 3 10' stroke='%23dc143c' stroke-width='2' fill='none'/%3E%3Cpath d='M6 14l3-10 3 10' stroke='%23dc143c' stroke-width='2' fill='none'/%3E%3Cpath d='M10 14l3-10' stroke='%23dc143c' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+}
+
+/* 强盗 - 灰色面具 */
+.trigger-color-12 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='4' y='5' width='8' height='6' rx='2' fill='%23a0522d'/%3E%3Cellipse cx='6' cy='7' rx='1.5' ry='1' fill='%23fff'/%3E%3Cellipse cx='10' cy='7' rx='1.5' ry='1' fill='%23fff'/%3E%3C/svg%3E");
+}
+
+/* 毒箭 - 黑色箭头 */
+.trigger-color-13 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 13l5-10 5 10' stroke='%23000' stroke-width='2' fill='none'/%3E%3Ccircle cx='8' cy='11' r='2' fill='%2332cd32'/%3E%3C/svg%3E");
+}
+
+/* 迷失方向 - 灰色问号 */
+.trigger-color-14 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23808080'/%3E%3Ctext x='8' y='12' text-anchor='middle' font-size='10' fill='%23fff' font-family='serif'%3E?%3C/text%3E%3C/svg%3E");
+}
+
+/* 诅咒 - 深紫骷髅 */
+.trigger-color-15 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%234b0082'/%3E%3Ccircle cx='6' cy='7' r='1.5' fill='%23fff'/%3E%3Ccircle cx='10' cy='7' r='1.5' fill='%23fff'/%3E%3Cpath d='M5 10h6v1h-6z' fill='%23fff'/%3E%3C/svg%3E");
+}
+
+/* BOSS - 白色皇冠 */
+.trigger-color-16 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 12h10v-3l-3 1-2-3-2 3-3-1z' fill='%23ffd700' stroke='%23daa520' stroke-width='1'/%3E%3Ccircle cx='3' cy='5' r='1.5' fill='%23ff69b4'/%3E%3Ccircle cx='8' cy='3' r='1.5' fill='%239370db'/%3E%3Ccircle cx='13' cy='5' r='1.5' fill='%2300ced1'/%3E%3Cpath d='M3 12v2h10v-2' stroke='%23daa520' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+}
+
+/* ========== 提示文字 ========== */
 .hint {
-    color: #fff;
-    font-size: 16px;
+    color: #ffd9ff;
+    font-size: 14px;
     text-align: center;
+    text-shadow: 0 0 10px #ff69b4;
+    background: rgba(45, 27, 78, 0.6);
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 105, 180, 0.3);
+}
+
+/* ========== 魔法主题对话框 ========== */
+.dialog-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 15, 35, 0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(5px);
+}
+
+.dialog-overlay.active {
+    display: flex;
+}
+
+.dialog-box {
+    background: linear-gradient(135deg, #ff69b4 0%, #9370db 50%, #6a5acd 100%);
+    border-radius: 20px;
+    padding: 30px;
+    min-width: 350px;
+    max-width: 450px;
+    box-shadow:
+        0 0 30px rgba(255, 105, 180, 0.5),
+        0 10px 40px rgba(0, 0, 0, 0.3),
+        inset 0 0 20px rgba(255, 255, 255, 0.1);
+    text-align: center;
+    animation: dialogFadeIn 0.3s ease;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+@keyframes dialogFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8) rotate(-5deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* 关卡完成对话框 - 魔法完成主题 */
+.level-complete-box {
+    background: linear-gradient(135deg, #ff69b4 0%, #ffd700 50%, #ff69b4 100%);
+    animation: levelCompleteGlow 0.5s ease;
+}
+
+@keyframes levelCompleteGlow {
+    0% { box-shadow: 0 0 0 rgba(255, 215, 0, 0); }
+    50% { box-shadow: 0 0 50px rgba(255, 215, 0, 0.8); }
+    100% { box-shadow: 0 0 30px rgba(255, 105, 180, 0.5); }
+}
+
+/* 结算页面 - 魔法总结主题 */
+.settlement-box {
+    background: linear-gradient(135deg, #4b0082 0%, #9370db 50%, #ff69b4 100%);
+    min-width: 400px;
+}
+
+.dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.dialog-icon {
+    font-size: 48px;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+}
+
+.dialog-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.dialog-content {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 217, 255, 0.95) 100%);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 2px solid rgba(255, 105, 180, 0.3);
+}
+
+.dialog-content p {
+    font-size: 16px;
+    color: #4b0082;
+    line-height: 1.8;
+    margin: 10px 0;
+}
+
+.settlement-box .dialog-content p {
+    font-size: 18px;
+    color: #4b0082;
+    font-weight: bold;
+}
+
+.settlement-box .dialog-content span {
+    color: #ff1493;
+    font-size: 22px;
+    text-shadow: 0 0 5px rgba(255, 20, 147, 0.3);
+}
+
+.dialog-score {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.dialog-score.positive {
+    color: #7fff00;
+    text-shadow: 0 0 15px rgba(127, 255, 0, 0.5);
+}
+
+.dialog-score.negative {
+    color: #ff6b6b;
+    text-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
+}
+
+.dialog-button {
+    background: linear-gradient(135deg, #ffd9ff 0%, #ff69b4 100%);
+    color: #4b0082;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    padding: 12px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+}
+
+.dialog-button:hover {
+    background: linear-gradient(135deg, #ff69b4 0%, #ffd9ff 100%);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow:
+        0 5px 20px rgba(255, 105, 180, 0.5),
+        0 0 30px rgba(255, 105, 180, 0.3);
+}
+
+.dialog-button:active {
+    transform: translateY(0) scale(1);
+}
+
+.dialog-button.secondary {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    margin-right: 10px;
+}
+
+.dialog-button.secondary:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.8);
+}
+
+.dialog-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+#level-complete-message {
+    text-align: left;
+    line-height: 2;
+}
+
+#level-complete-message span {
+    font-weight: bold;
+    color: #ff1493;
+}
+
+/* ========== 浮动文字效果 ========== */
+.floating-text {
+    position: absolute;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffd9ff;
+    text-shadow: 0 0 5px #ff69b4, 0 0 10px #ff69b4;
+    pointer-events: none;
+    z-index: 100;
+    white-space: nowrap;
+}
+
+/* 向上飘动 */
+.floating-text.float-up {
+    animation: floatUp 1s ease-out forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-15px) scale(1.1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-30px) scale(1);
+    }
+}
+
+/* 向下飘动 */
+.floating-text.float-down {
+    animation: floatDown 1s ease-out forwards;
+}
+
+@keyframes floatDown {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(15px) scale(1.1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(30px) scale(1);
+    }
+}
+
+/* ========== 移动端适配 ========== */
+@media (max-width: 600px) {
+    /* 保持游戏区域大小不变，确保5x5=25个格子 */
+    .dialog-box {
+        min-width: 280px;
+        max-width: 90vw;
+    }
+}
+
+/* ========== 鲜花足迹特效 ========== */
+.flower {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    animation: flowerBloom 0.5s ease-out forwards;
+}
+
+/* 花朵绽放动画 */
+@keyframes flowerBloom {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.2) rotate(180deg);
+    }
+    100% {
+        opacity: 0.9;
+        transform: scale(1) rotate(360deg);
+    }
+}
+
+/* 同步绽放动画 - 所有花朵同时绽放 */
+.flower.bloom-sync {
+    animation: flowerBloomSync 2s ease-out forwards !important;
+    filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.8));
+}
+
+@keyframes flowerBloomSync {
+    0% {
+        opacity: 0.6;
+        transform: scale(1) rotate(0deg);
+        filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.5));
+    }
+    30% {
+        opacity: 1;
+        transform: scale(1.8) rotate(180deg);
+        filter: drop-shadow(0 0 15px rgba(255, 105, 180, 1));
+    }
+    60% {
+        opacity: 1;
+        transform: scale(2.2) rotate(360deg);
+        filter: drop-shadow(0 0 20px rgba(255, 217, 255, 1));
+    }
+    100% {
+        opacity: 1;
+        transform: scale(2) rotate(720deg);
+        filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.8));
+    }
+}
+
+/* 花朵绽放时的游戏区域光晕 */
+#game-area.flower-celebration {
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.8), inset 0 0 30px rgba(255, 217, 255, 0.5);
+    animation: areaGlow 2s ease-in-out;
+}
+
+@keyframes areaGlow {
+    0% {
+        box-shadow: 0 0 20px rgba(255, 105, 180, 0.5), inset 0 0 20px rgba(147, 112, 219, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 50px rgba(255, 105, 180, 1), inset 0 0 50px rgba(255, 217, 255, 0.8);
+    }
+    100% {
+        box-shadow: 0 0 30px rgba(255, 105, 180, 0.8), inset 0 0 30px rgba(255, 217, 255, 0.5);
+    }
+}
+
+/* 花朵中心 */
+.flower::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    background: radial-gradient(circle, #ffd700 0%, #ff69b4 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 5px rgba(255, 105, 180, 0.8);
+}
+
+/* 花瓣 - 使用SVG背景 */
+.flower::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cellipse cx='10' cy='3' rx='4' ry='5' fill='%23ff69b4' opacity='0.8'/%3E%3Cellipse cx='17' cy='10' rx='5' ry='4' fill='%23ff69b4' opacity='0.8'/%3E%3Cellipse cx='10' cy='17' rx='4' ry='5' fill='%23ff69b4' opacity='0.8'/%3E%3Cellipse cx='3' cy='10' rx='5' ry='4' fill='%23ff69b4' opacity='0.8'/%3E%3Ccircle cx='10' cy='10' r='3' fill='%23ffd700'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+/* 不同颜色的花朵 */
+.flower.pink::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cellipse cx='10' cy='3' rx='4' ry='5' fill='%23ff69b4' opacity='0.8'/%3E%3Cellipse cx='17' cy='10' rx='5' ry='4' fill='%23ff69b4' opacity='0.8'/%3E%3Cellipse cx='10' cy='17' rx='4' ry='5' fill='%23ff69b4' opacity='0.8'/%3E%3Cellipse cx='3' cy='10' rx='5' ry='4' fill='%23ff69b4' opacity='0.8'/%3E%3Ccircle cx='10' cy='10' r='3' fill='%23ffd700'/%3E%3C/svg%3E");
+}
+
+.flower.purple::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cellipse cx='10' cy='3' rx='4' ry='5' fill='%239370db' opacity='0.8'/%3E%3Cellipse cx='17' cy='10' rx='5' ry='4' fill='%239370db' opacity='0.8'/%3E%3Cellipse cx='10' cy='17' rx='4' ry='5' fill='%239370db' opacity='0.8'/%3E%3Cellipse cx='3' cy='10' rx='5' ry='4' fill='%239370db' opacity='0.8'/%3E%3Ccircle cx='10' cy='10' r='3' fill='%23ffd700'/%3E%3C/svg%3E");
+}
+
+.flower.white::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cellipse cx='10' cy='3' rx='4' ry='5' fill='%23ffd9ff' opacity='0.9'/%3E%3Cellipse cx='17' cy='10' rx='5' ry='4' fill='%23ffd9ff' opacity='0.9'/%3E%3Cellipse cx='10' cy='17' rx='4' ry='5' fill='%23ffd9ff' opacity='0.9'/%3E%3Cellipse cx='3' cy='10' rx='5' ry='4' fill='%23ffd9ff' opacity='0.9'/%3E%3Ccircle cx='10' cy='10' r='3' fill='%23ff1493'/%3E%3C/svg%3E");
+}
+
+/* ========== 飘落花瓣特效 ========== */
+.petal {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0;
+    background: radial-gradient(ellipse at center, #ff69b4 0%, #ff1493 100%);
+    border-radius: 50% 0 50% 50%;
+    animation: petalFall 2s ease-in-out forwards;
+}
+
+@keyframes petalFall {
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg) scale(0);
+    }
+    10% {
+        opacity: 0.9;
+        transform: translateY(-10px) rotate(45deg) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(60px) rotate(360deg) scale(0.5);
+    }
 }

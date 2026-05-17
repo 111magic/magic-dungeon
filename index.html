@@ -3,16 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>游戏</title>
+    <title>✨ 魔法少女地下城 ✨</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- 星空背景特效元素 -->
+    <div class="star-layer"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="nebula nebula-3"></div>
+
     <div class="game-container">
-        <div id="game-area">
-            <div id="player"></div>
-            <div id="trigger"></div>
+        <div id="score-display">积分: <span id="score">0</span></div>
+        <div id="monologue-box">
+            <span id="monologue-text"></span>
         </div>
-        <div class="hint">提示：使用方向键 ↑↓←→ 移动玩家</div>
+        <div id="game-area">
+            <div id="player">
+                <div class="glow-layer"></div>
+                <div class="sparkle"></div>
+                <div class="sparkle"></div>
+                <div class="sparkle"></div>
+                <div class="sparkle"></div>
+            </div>
+            <!-- 触发对象将由 JavaScript 动态生成 -->
+        </div>
+        <div class="hint">✨ 提示：使用方向键 ↑↓←→ 移动魔法少女 | Tab 跳过关卡 ✨</div>
+    </div>
+
+    <!-- 事件对话框 -->
+    <div id="event-dialog" class="dialog-overlay">
+        <div class="dialog-box">
+            <div class="dialog-header">
+                <span id="dialog-icon" class="dialog-icon"></span>
+                <span id="dialog-title" class="dialog-title"></span>
+            </div>
+            <div class="dialog-content">
+                <p id="dialog-description"></p>
+            </div>
+            <div class="dialog-score" id="dialog-score"></div>
+            <button class="dialog-button" id="dialog-button">确定</button>
+        </div>
+    </div>
+
+    <!-- 关卡完成对话框 -->
+    <div id="level-complete-dialog" class="dialog-overlay">
+        <div class="dialog-box level-complete-box">
+            <div class="dialog-header">
+                <span class="dialog-icon">🌸</span>
+                <span class="dialog-title">关卡完成！</span>
+            </div>
+            <div class="dialog-content">
+                <p id="level-complete-message"></p>
+            </div>
+            <div class="dialog-buttons">
+                <button class="dialog-button secondary" id="exit-game-button">退出游戏</button>
+                <button class="dialog-button" id="next-level-button">继续下一关</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 结算页面 -->
+    <div id="settlement-page" class="dialog-overlay">
+        <div class="dialog-box settlement-box">
+            <div class="dialog-header">
+                <span class="dialog-icon">✨</span>
+                <span class="dialog-title">游戏结束</span>
+            </div>
+            <div class="dialog-content">
+                <p>本次积分: <span id="final-score">0</span></p>
+                <p>游戏关卡: <span id="final-levels">0</span> 关</p>
+                <p>历史总积分: <span id="history-score">0</span></p>
+            </div>
+            <button class="dialog-button" id="restart-button">重新开始</button>
+        </div>
     </div>
 
     <script src="game.js"></script>
